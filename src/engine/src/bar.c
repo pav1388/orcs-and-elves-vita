@@ -101,6 +101,15 @@ int Bar_isSupported(const Bar *bar)
 		return 1;
 	if (bar->size == BAR_EXPECTED_SIZE_OE2 && crc == BAR_EXPECTED_CRC32_OE2)
 		return 1;
+#ifdef OE_ALLOW_MODIFIED_DATA
+	/* Modified archive (e.g. a fan translation): the container was already parsed by Bar_open(),
+	 * so accept it as long as it holds resources. */
+	if (bar->count > 0) {
+		fprintf(stderr, "Warning: .bar is not the stock release (size %u, CRC32 %08lx); using it anyway\n",
+			(unsigned)bar->size, (unsigned long)crc);
+		return 1;
+	}
+#endif
 	return 0;
 }
 

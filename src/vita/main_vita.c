@@ -96,7 +96,7 @@ int main(int argc, char **argv) {
     snprintf(msg, sizeof(msg),
              "Failed to load game data from:\n%s\n\n"
              "Please check that " GAME_BAR_FILE " and\n" GAME_MOD_FILE
-             " are valid BREW 7.0.41 files.",
+             " are valid BREW 7.0.41 files\n(or a compatible modified version).",
              data);
     Plat_showError(GAME_TITLE, msg);
     return 1;

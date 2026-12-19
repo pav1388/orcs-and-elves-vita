@@ -32,8 +32,15 @@ int ModData_open(ModData *m, const char *path)
 	int ok = (m->size == MOD_EXPECTED_SIZE_OE1 && crc == MOD_EXPECTED_CRC32_OE1) ||
 	         (m->size == MOD_EXPECTED_SIZE_OE2 && crc == MOD_EXPECTED_CRC32_OE2);
 	if (!ok) {
+#ifdef OE_ALLOW_MODIFIED_DATA
+		/* Modified module (e.g. a fan translation). Tables are read at fixed offsets, so this only
+		 * works if the patch kept the layout; out-of-range reads return 0 and never crash. */
+		fprintf(stderr, "Warning: .mod is not the stock release (size %u, CRC32 %08lx); using it anyway\n",
+			(unsigned)m->size, (unsigned long)crc);
+#else
 		ModData_close(m);
 		return -2;
+#endif
 	}
 	return 0;
 }

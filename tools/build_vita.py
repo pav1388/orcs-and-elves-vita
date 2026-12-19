@@ -155,6 +155,7 @@ def build_vita_game(game: str, bundle_data: bool = False):
         "-funsigned-char",
         "-DOE_STANDALONE_BRIDGE",
         "-DOE_NO_SPRITE_SHADOWS",
+        "-DOE_ALLOW_MODIFIED_DATA",
         *cfg["cflags"],
         "-I" + str(ROOT / "src/engine/src"),
         "-I" + str(game_dir),
